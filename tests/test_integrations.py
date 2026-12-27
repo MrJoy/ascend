@@ -494,10 +494,16 @@ class TestCodeStats:
         assert classify("Assets/Tests/Editor/PlayerControllerTests.cs") == "test"
         assert classify("src/Billing.Tests/InvoiceTests.cs") == "test"
         assert classify("src/Billing.UnitTests/InvoiceTests.cs") == "test"
+        assert classify("src/Billing.IntegrationTests/Helper.cs") == "test"
+        assert classify("UnitTests/Helper.cs") == "test"
+        assert classify("src/IntegrationTests/Helper.cs") == "test"
         # Designer and source-generator output is not authored
         assert classify("src/Forms/Main.Designer.cs") == "generated"
         assert classify("src/Properties/Resources.designer.cs") == "generated"
         assert classify("src/Api/Client.g.cs") == "generated"
+        assert classify("src/Api/Client.G.cs") == "generated"
+        assert classify("src/Forms/Main.Designer.CS") == "generated"
+        assert classify("src/Billing.Tests/Client.g.cs") == "generated"
 
     def test_accumulate_excludes_generated_and_data_from_authored(self):
         from ascend.integrations.codestats import empty_line_stats, accumulate, test_ratio
